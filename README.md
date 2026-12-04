@@ -1,4 +1,4 @@
-# ovos-assist-pipeline-plugin
+# <img src='icon.png' card_color='#000000' width='50' height='50' style='vertical-align:bottom'/> ovos-assist-pipeline-plugin
 
 An [OpenVoiceOS](https://openvoiceos.org) intent pipeline plugin: what
 [Home Assistant](https://www.home-assistant.io)'s Assist recognizes goes to

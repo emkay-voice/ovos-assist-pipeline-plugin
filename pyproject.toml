@@ -27,6 +27,7 @@ dependencies = [
 Homepage = "https://github.com/emkay-voice/ovos-assist-pipeline-plugin"
 Issues = "https://github.com/emkay-voice/ovos-assist-pipeline-plugin/issues"
 Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-assist-pipeline-plugin/main/icon.png"
 
 [project.entry-points."opm.pipeline"]
 ovos-assist-pipeline-plugin = "ovos_assist_pipeline:AssistPipeline"
