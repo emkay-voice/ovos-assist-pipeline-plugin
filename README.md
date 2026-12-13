@@ -78,6 +78,10 @@ and add `ovos-assist-pipeline-plugin` to `intents.pipeline` as above.
 - It uses Home Assistant's built-in agent (`conversation.home_assistant`), the
   one that recognized the sentence, even if your Assist pipeline has an LLM.
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Emkay's discussions](https://github.com/orgs/emkay-voice/discussions) – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-assist-pipeline-plugin/issues).
+
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
