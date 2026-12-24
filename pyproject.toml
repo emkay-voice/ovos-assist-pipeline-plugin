@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-assist-pipeline-plugin"
-version = "0.1.1"
-description = "OpenVoiceOS pipeline plugin: what Home Assistant's Assist recognizes (lights, heating, rooms...) goes to Home Assistant"
+version = "0.2.0"
+description = "OpenVoiceOS pipeline plugin: what Home Assistant's Assist recognizes goes to Home Assistant, or Home Assistant as the brain. Made for Emkay, works on any OpenVoiceOS"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "emkay-voice"}]
@@ -23,6 +23,9 @@ dependencies = [
     "ovos-bus-client>=0.0.8",
 ]
 
+[project.optional-dependencies]
+test = ["pytest"]
+
 [project.urls]
 Homepage = "https://github.com/emkay-voice/ovos-assist-pipeline-plugin"
 Issues = "https://github.com/emkay-voice/ovos-assist-pipeline-plugin/issues"
@@ -31,6 +34,7 @@ Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-assist-pipeline-plugi
 
 [project.entry-points."opm.pipeline"]
 ovos-assist-pipeline-plugin = "ovos_assist_pipeline:AssistPipeline"
+ovos-assist-pipeline-plugin-brain = "ovos_assist_pipeline:AssistBrainPipeline"
 
 [tool.setuptools]
 packages = ["ovos_assist_pipeline"]

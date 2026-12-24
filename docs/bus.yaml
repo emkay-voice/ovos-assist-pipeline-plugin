@@ -5,8 +5,8 @@ emits:
   ovos.assist.ping:
     when: at start – asks whether Home Assistant's Assist can be reached
   ovos.assist.process:
-    when: has Home Assistant's Assist carry out a sentence it understood
-    data: '{lang, utterance}'
+    when: has Home Assistant's Assist carry out a sentence it understood – or, as the brain, any sentence nobody else took
+    data: '{lang, utterance, agent?, conversation_id?}'
   ovos.assist.recognize:
     when: asks Home Assistant whether Assist understands a sentence (no action yet)
     data: '{lang, utterance}'
@@ -14,13 +14,15 @@ emits:
     when: the sentence was handled by Home Assistant
     data: '{name}'
   speak:
-    when: says a line
-    data: '{lang, meta, utterance}'
+    when: says Home Assistant's answer – listening again after it when Assist asks back (expect_response)
+    data: '{lang, meta, utterance, expect_response}'
 listens:
   ovos.assist.available:
     does: follows whether Home Assistant's Assist can be reached
   ovos.assist.handle:
     does: carries out a sentence the pipeline matched to Home Assistant
+  ovos.assist.brain:
+    does: gives a sentence the brain stage took to Home Assistant's Assist, in its conversation
   ovos.assist.process.response:
     does: the answer to ovos.assist.process, which it asked
   ovos.assist.recognize.response:

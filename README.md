@@ -37,12 +37,41 @@ never ends up with a chatbot.
 Home Assistant knows which device asked, so "turn on the light" means the
 light in the room the device is in.
 
+## Home Assistant as the brain
+
+The same package has a second stage, **`ovos-assist-pipeline-plugin-brain`**,
+for an OVOS whose brain is Home Assistant: last in the pipeline, it gives
+every sentence the stages before it didn't take to Home Assistant's Assist –
+the assistant chosen there, an LLM too. When Assist asks back (*"which
+light?"*), the device listens again and the answer goes on in the same
+conversation.
+
+```json
+{
+  "intents": {
+    "pipeline": ["ovos-stop-pipeline-plugin-high", "ovos-converse-pipeline-plugin",
+                 "ovos-padatious-pipeline-plugin-high", "ovos-adapt-pipeline-plugin-high",
+                 "ovos-assist-pipeline-plugin-brain"]
+  }
+}
+```
+
+So a device keeps its own skills – a screensaver, the house's buttons, the
+clock – and Home Assistant answers the rest. Emkay does this when a device is
+a *Display* with Home Assistant as its brain.
+
+| Setting (under `intents` → `ovos-assist-pipeline-plugin-brain`) | |
+|---|---|
+| `agent` | an assistant's agent (`conversation.home_assistant` …); empty: the one chosen in Home Assistant |
+| `process_timeout` | seconds to wait for its answer (default 20) |
+
 ## What it needs
 
 The plugin only sends bus messages. The device's **link to Home Assistant**
 does the talking:
 
 - in [Emkay](https://emkay.ai), the page, when Emkay is connected to Home Assistant
+- [ovos-PHAL-plugin-esphome](https://github.com/emkay-voice/ovos-PHAL-plugin-esphome), when the device is an ESPHome device in Home Assistant that may perform actions
 - on an ordinary OVOS, [ovos-phal-plugin-ha-link](https://github.com/emkay-voice/ovos-phal-plugin-ha-link)
 
 So there is no address or token to set here. Without a link, the plugin
@@ -52,7 +81,7 @@ steps aside and the pipeline runs as if it wasn't there.
 |---|---|
 | `ovos.assist.available` | the link says it is there (`{"available": true}`), also as the answer to `ovos.assist.ping` |
 | `ovos.assist.recognize` → `.response` | `{utterance, lang}` → `{match, intent}` |
-| `ovos.assist.process` → `.response` | `{utterance, lang}` → `{speech, response_type}` |
+| `ovos.assist.process` → `.response` | `{utterance, lang, agent?, conversation_id?}` → `{speech, response_type, conversation_id?, continue?}` |
 
 Another link can answer the same messages.
 
