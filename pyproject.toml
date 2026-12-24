@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-assist-pipeline-plugin"
-version = "0.2.0"
-description = "OpenVoiceOS pipeline plugin: what Home Assistant's Assist recognizes goes to Home Assistant, or Home Assistant as the brain. Made for Emkay, works on any OpenVoiceOS"
+version = "0.2.1"
+description = "OpenVoiceOS pipeline plugin: what Home Assistant's Assist recognizes goes to Home Assistant – or Home Assistant as the brain"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "emkay-voice"}]

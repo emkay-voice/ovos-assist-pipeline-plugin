@@ -1,4 +1,4 @@
-# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-assist-pipeline-plugin/main/icon.png' card_color='#000000' width='50' height='50' style='vertical-align:bottom'/> ovos-assist-pipeline-plugin
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-assist-pipeline-plugin/main/icon.png' card_color='#18BCF2' width='50' height='50' style='vertical-align:bottom'/> ovos-assist-pipeline-plugin
 
 An [OpenVoiceOS](https://openvoiceos.org) intent pipeline plugin: what
 [Home Assistant](https://www.home-assistant.io)'s Assist recognizes goes to
@@ -9,7 +9,8 @@ Home Assistant.
 sentences, its areas and devices, in its users' languages. This plugin lets
 OVOS hand them over, and keeps everything else for OVOS.
 
-Made for [Emkay](https://emkay.ai), and works on any OVOS.
+An ordinary OVOS plugin: it works on any OpenVoiceOS – ovos-installer,
+raspOVOS, a Mark II, [Emkay](https://emkay.ai) …
 
 ## How it decides
 
@@ -57,7 +58,7 @@ conversation.
 ```
 
 So a device keeps its own skills – a screensaver, the house's buttons, the
-clock – and Home Assistant answers the rest. Emkay does this when a device is
+clock – and Home Assistant answers the rest. Emkay, for example, does this when a device is
 a *Display* with Home Assistant as its brain.
 
 | Setting (under `intents` → `ovos-assist-pipeline-plugin-brain`) | |
@@ -70,7 +71,7 @@ a *Display* with Home Assistant as its brain.
 The plugin only sends bus messages. The device's **link to Home Assistant**
 does the talking:
 
-- in [Emkay](https://emkay.ai), the page, when Emkay is connected to Home Assistant
+- in [Emkay](https://emkay.ai), for example, its page when it is connected to Home Assistant
 - [ovos-PHAL-plugin-esphome](https://github.com/emkay-voice/ovos-PHAL-plugin-esphome), when the device is an ESPHome device in Home Assistant that may perform actions
 - on an ordinary OVOS, [ovos-phal-plugin-ha-link](https://github.com/emkay-voice/ovos-phal-plugin-ha-link)
 
@@ -114,3 +115,6 @@ Ask, share an idea or show what you made in [Emkay's discussions](https://github
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+
+The icon is Home Assistant's Assist, from [Home Assistant's brands](https://github.com/home-assistant/brands);
+Home Assistant is a project of the Open Home Foundation.
