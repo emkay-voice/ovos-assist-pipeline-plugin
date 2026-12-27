@@ -61,11 +61,6 @@ So a device keeps its own skills – a screensaver, the house's buttons, the
 clock – and Home Assistant answers the rest. Emkay, for example, does this when a device is
 a *Display* with Home Assistant as its brain.
 
-| Setting (under `intents` → `ovos-assist-pipeline-plugin-brain`) | |
-|---|---|
-| `agent` | an assistant's agent (`conversation.home_assistant` …); empty: the one chosen in Home Assistant |
-| `process_timeout` | seconds to wait for its answer (default 20) |
-
 ## What it needs
 
 The plugin only sends bus messages. The device's **link to Home Assistant**
@@ -94,10 +89,33 @@ pip install --pre ovos-assist-pipeline-plugin
 
 and add `ovos-assist-pipeline-plugin` to `intents.pipeline` as above.
 
-| Setting (under `intents` → `ovos-assist-pipeline-plugin`) | |
-|---|---|
-| `recognize_timeout` | seconds to wait for Home Assistant per utterance (default 2) |
-| `process_timeout` | seconds to wait for its answer (default 10) |
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `intents` → `ovos-assist-pipeline-plugin`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `recognize_timeout` | `2` | Seconds to wait for Home Assistant per utterance |
+| `process_timeout` | `10` | Seconds to wait for its answer |
+
+For example, a slow Home Assistant:
+
+```json
+{
+  "intents": {
+    "ovos-assist-pipeline-plugin": {
+      "recognize_timeout": 4
+    }
+  }
+}
+```
+
+If `mycroft.conf` already has a `intents` part, put the plugin's part inside it. Restart OpenVoiceOS
+afterwards.
+
+Home Assistant as the brain has its own part, under `intents` → `ovos-assist-pipeline-plugin-brain`: `agent`
+(`""`), an assistant's agent (`conversation.home_assistant` …) instead of the one chosen in Home Assistant, and
+`process_timeout` (`20`).
 
 ## Good to know
 
